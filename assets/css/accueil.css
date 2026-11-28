@@ -1,9 +1,128 @@
 /* accueil.css - Architecture Premium Amicale TSA Agronomie */
 
 .accueil-container {
-    background-color: #0f1410;
-    padding: 80px 10%;
+    background:
+        radial-gradient(circle at 85% 0%, rgba(114, 186, 32, 0.08), transparent 28rem),
+        #0f1410;
+    padding: 96px 10%;
     overflow-x: hidden;
+}
+
+/* Hero accueil : une entrée plus généreuse et mieux structurée */
+header.hero.hero-accueil {
+    min-height: clamp(660px, 78vh, 820px);
+    display: flex;
+    flex-direction: column;
+    background-position: center;
+    isolation: isolate;
+}
+
+header.hero.hero-accueil::after {
+    background:
+        linear-gradient(90deg, rgba(8, 16, 10, 0.91) 0%, rgba(8, 16, 10, 0.76) 42%, rgba(8, 16, 10, 0.24) 100%),
+        linear-gradient(180deg, rgba(8, 16, 10, 0.2) 0%, rgba(8, 16, 10, 0.9) 100%);
+}
+
+.hero-accueil .nav-barre {
+    padding: 20px clamp(24px, 5vw, 96px);
+    background: linear-gradient(180deg, rgba(8, 14, 10, 0.82), rgba(8, 14, 10, 0.48));
+}
+
+.hero-accueil .nav-links ul {
+    gap: clamp(18px, 2vw, 34px);
+}
+
+.accueil-banner {
+    width: min(1240px, calc(100% - 48px));
+    margin: 0 auto;
+    padding: clamp(72px, 10vh, 128px) 0 44px;
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    align-items: flex-start;
+    justify-content: center;
+}
+
+.accueil-banner .hero-badge {
+    margin-bottom: 22px;
+    background: rgba(111, 188, 31, 0.14);
+    box-shadow: 0 10px 32px rgba(0, 0, 0, 0.18);
+}
+
+.accueil-banner h1 {
+    max-width: 900px;
+    margin: 0 0 20px;
+    font-family: 'Playfair Display', Georgia, serif;
+    color: #ffffff;
+    font-size: clamp(2.8rem, 5vw, 5.15rem);
+    font-weight: 800;
+    letter-spacing: -0.055em;
+    line-height: 1.04;
+    text-wrap: balance;
+}
+
+.accueil-banner .highlight-title {
+    color: #92d940;
+    font-family: inherit;
+}
+
+.accueil-banner .slogan {
+    max-width: 690px;
+    margin: 0 0 34px;
+    color: #e4e9e2;
+    font-size: clamp(1rem, 1.25vw, 1.2rem);
+    font-weight: 500;
+    line-height: 1.7;
+}
+
+.accueil-banner .banner-actions {
+    gap: 14px;
+}
+
+.accueil-banner .btn-primary-green,
+.accueil-banner .btn-secondary-outline {
+    min-height: 54px;
+    padding: 15px 26px;
+}
+
+.hero-metrics {
+    width: min(720px, 100%);
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    margin-top: clamp(46px, 7vh, 76px);
+    padding: 20px 0 0;
+    border-top: 1px solid rgba(255, 255, 255, 0.26);
+}
+
+.hero-metric {
+    min-width: 0;
+    padding: 0 clamp(14px, 2vw, 28px);
+    border-left: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+.hero-metric:first-child {
+    padding-left: 0;
+    border-left: 0;
+}
+
+.hero-metric strong,
+.hero-metric span {
+    display: block;
+}
+
+.hero-metric strong {
+    margin-bottom: 5px;
+    color: #a2e357;
+    font-size: 1rem;
+    font-weight: 800;
+    letter-spacing: 0.01em;
+}
+
+.hero-metric span {
+    color: rgba(255, 255, 255, 0.76);
+    font-size: 0.78rem;
+    font-weight: 500;
+    line-height: 1.45;
 }
 
 /* En-têtes de section */
@@ -476,7 +595,24 @@
 }
 
 /* Responsive */
-@media (max-width: 992px) {
+@media (min-width: 992px) {
+    .accueil-container {
+        padding: 112px max(8vw, calc((100% - 1360px) / 2));
+    }
+    .about-grid {
+        gap: 80px;
+    }
+    .pillars-grid {
+        grid-template-columns: repeat(3, 1fr);
+        gap: 30px;
+    }
+    .kpi-banner {
+        grid-template-columns: repeat(4, 1fr);
+        gap: 30px;
+    }
+}
+
+@media (max-width: 991px) {
     .about-grid {
         grid-template-columns: 1fr;
         gap: 40px;
@@ -493,9 +629,61 @@
     }
 }
 
+@media (max-width: 768px) {
+    header.hero.hero-accueil {
+        min-height: auto;
+    }
+
+    .hero-accueil .nav-barre {
+        padding: 16px 22px;
+    }
+
+    .accueil-banner {
+        width: min(100% - 40px, 620px);
+        padding: 78px 0 48px;
+    }
+
+    .accueil-banner h1 {
+        font-size: clamp(2.45rem, 11vw, 4rem);
+    }
+
+    .hero-metrics {
+        gap: 0;
+        margin-top: 50px;
+    }
+}
+
 @media (max-width: 600px) {
     .accueil-container {
-        padding: 60px 5%;
+        padding: 68px 20px;
+    }
+
+    .accueil-banner .banner-actions {
+        width: 100%;
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .accueil-banner .btn-primary-green,
+    .accueil-banner .btn-secondary-outline {
+        justify-content: center;
+    }
+
+    .hero-metrics {
+        grid-template-columns: 1fr;
+        gap: 14px;
+    }
+
+    .hero-metric,
+    .hero-metric:first-child {
+        padding: 0 0 14px;
+        border: 0;
+        border-bottom: 1px solid rgba(255, 255, 255, 0.18);
+    }
+
+    .hero-metric:last-child {
+        padding-bottom: 0;
+        border-bottom: 0;
     }
     .kpi-banner {
         grid-template-columns: 1fr;
