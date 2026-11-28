@@ -3,26 +3,24 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Accueil - Amicale TSA</title>
-    <link rel="stylesheet" href="assets/css/home.css?v=99991">
-    <link rel="stylesheet" href="assets/css/accueil.css?v=1234">
+    <title>Amicale des Techniciens Supérieurs et Élèves Techniciens Supérieurs en Agronomie</title>
+    <link rel="stylesheet" href="assets/css/home.css?v=99992">
+    <link rel="stylesheet" href="assets/css/accueil.css?v=1235">
     <script src="https://kit.fontawesome.com/9b67d40edd.js" crossorigin="anonymous"></script>
     <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
     <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  
-<link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Comfortaa:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,600;0,700;0,800;0,900;1,700&display=swap" rel="stylesheet">
 </head>
 <body>
 
-    <!-- Header / Navbar -->
-    <header class="hero hero-accueil" style="background-image: url('assets/images/biblio.jpeg?v=1');">
+    <!-- Header / Navbar avec background INP-HB -->
+    <header class="hero hero-accueil" style="background-image: url('assets/images/inphb_bg.jpg');">
         <nav class="nav-barre">
             <div class="logo">
-                <img src="assets/images/tsa.webp" alt="Amicale TSA Logo" style="border-radius: 50%;">
+                <img src="assets/images/tsa.webp" alt="Logo Amicale Agronomie">
+                <span style="font-weight: 800; font-size: 1.1rem; color: #fff; letter-spacing: 0.5px;">TSA <span style="color:#72ba20;">AGRONOMIE</span></span>
             </div>
 
             <label for="menu-toggle" class="menu-icon"><i class="fa-solid fa-bars"></i></label>
@@ -33,6 +31,7 @@
                     <li><a href="accueil.html">ACCUEIL</a></li>
                     <li><a href="orientation.html">ORIENTATION</a></li>
                     <li><a href="index.html">BIBLIOTHÈQUE</a></li>
+                    <li><a href="index.html" class="nav-btn-highlight"><i class="fa-solid fa-book-open" style="margin-right:6px;"></i>Bibliothèque</a></li>
                     <li class="social-contact">
                         <a href="#"><i class="fa-brands fa-whatsapp"></i></a>
                         <a href="mailto:contact@amicaletsa.ci"><i class="fa-thin fa-at"></i></a>
@@ -42,67 +41,208 @@
             </div>
         </nav>
 
-        <section class="banner-text accueil-banner">
-            <h2>AMICALE TSA</h2>
-            <hr style="border: 1px solid #fff; margin: 10px 0; width: 100px; border-width: 3px;">
-            <p>La plateforme des TSA</p>
+        <section class="accueil-banner">
+            <div class="hero-badge">
+                <i class="fa-solid fa-seedling"></i> Amicale d'Excellence Agricole • INP-HB
+            </div>
+            <h1>Amicale des Techniciens Supérieurs & <span class="highlight-title">Élèves en Agronomie</span></h1>
+            <p class="slogan">« Tous les hommes naissent égaux, mais les meilleurs deviennent agronomes. »</p>
+            <div class="banner-actions">
+                <a href="index.html" class="btn-primary-green"><i class="fa-solid fa-book-open"></i> Accéder à la Bibliothèque</a>
+                <a href="orientation.html" class="btn-secondary-outline"><i class="fa-solid fa-compass"></i> Guide d'orientation</a>
+            </div>
         </section>
     </header>
 
-    <!-- Contenu Principal -->
+    <!-- Contenu Principal : Architecture Pro & Institutionnelle -->
     <main class="accueil-container">
         
-        <!-- Section Label Prestige -->
-        <section class="section-prestige flex-row" data-aos="fade-up">
-            <div class="text-content">
-                <h3 class="section-title"><span class="highlight">L'</span> AMICALE TSA</h3>
-                <p>L'Amicale TSA est une association regroupant les étudiants de la formation TSA de l'Institut National Polytechnique Houphouët-Boigny (INP-HB). L'Amicale œuvre dans le but d'améliorer les conditions de vie et de travail de ses membres à travers diverses actions et activités. Bienvenue sur la page de notre magnifique association.</p>
-            </div>
-            <div class="image-content">
-                <!-- Remplacer le src par l'image des étudiants -->
-                <img src="https://images.unsplash.com/photo-1522202176988-66273c2fd55f?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Étudiants" class="shadow-img">
+        <!-- 1. SECTION PRÉSENTATION & CARROUSEL DES ÉTUDIANTS -->
+        <section class="section-about" data-aos="fade-up">
+            <div class="about-grid">
+                <div class="about-text">
+                    <span class="section-tag"><i class="fa-solid fa-users"></i> Qui Sommes-Nous</span>
+                    <h2>L'Excellence au Cœur de la Formation <span class="highlight">Agronomique</span></h2>
+                    <p>L'Amicale des Techniciens Supérieurs et Élèves Techniciens Supérieurs en Agronomie (TSA) regroupe les étudiants de l'Institut National Polytechnique Félix Houphouët-Boigny (INP-HB) de Yamoussoukro.</p>
+                    <p>Véritable pont entre la rigueur académique et les réalités du monde agronomique, notre mission est de promouvoir la solidarité, de faciliter l'accès aux ressources scientifiques et d'accompagner chaque étudiant vers la réussite.</p>
+                    
+                    <div class="about-features">
+                        <div class="feature-box">
+                            <i class="fa-solid fa-graduation-cap"></i>
+                            <div>
+                                <h4>Entraide Académique</h4>
+                                <p>Banque de devoirs, TD corrigés et parrainage d'études.</p>
+                            </div>
+                        </div>
+                        <div class="feature-box">
+                            <i class="fa-solid fa-network-wired"></i>
+                            <div>
+                                <h4>Réseau & Insertion</h4>
+                                <p>Connexion directe avec les diplômés et entreprises agricoles.</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div style="margin-top: 25px;">
+                        <a href="index.html" class="btn-primary-green"><i class="fa-solid fa-folder-open"></i> Explorer les Cours & TD</a>
+                    </div>
+                </div>
+
+                <div class="about-visual">
+                    <!-- Carrousel avec les photos réelles de l'Amicale -->
+                    <div class="carousel-wrapper" id="amicaleCarousel">
+                        <div class="carousel-slides">
+                            <img src="assets/images/WhatsApp Image 2026-11-26 at 21.02.27.jpeg" alt="Promotion Amicale TSA" class="carousel-slide active">
+                            <img src="assets/images/WhatsApp Image 2026-11-26 at 21.02.28 (1).jpeg" alt="Événement Amicale TSA" class="carousel-slide">
+                            <img src="assets/images/WhatsApp Image 2026-11-26 at 21.02.28.jpeg" alt="Séminaire des Agronomes" class="carousel-slide">
+                            <img src="assets/images/WhatsApp Image 2026-11-26 at 21.02.29 (1).jpeg" alt="Membres du bureau" class="carousel-slide">
+                            <img src="assets/images/WhatsApp Image 2026-11-26 at 21.02.29.jpeg" alt="Sortie et Activité de terrain" class="carousel-slide">
+                        </div>
+                        <button class="carousel-btn prev" id="carouselPrev" aria-label="Photo précédente">
+                            <i class="fa-solid fa-chevron-left"></i>
+                        </button>
+                        <button class="carousel-btn next" id="carouselNext" aria-label="Photo suivante">
+                            <i class="fa-solid fa-chevron-right"></i>
+                        </button>
+                        <div class="carousel-dots" id="carouselDots">
+                            <span class="carousel-dot active" data-index="0"></span>
+                            <span class="carousel-dot" data-index="1"></span>
+                            <span class="carousel-dot" data-index="2"></span>
+                            <span class="carousel-dot" data-index="3"></span>
+                            <span class="carousel-dot" data-index="4"></span>
+                        </div>
+                    </div>
+                </div>
             </div>
         </section>
 
-        <!-- Section Nos Activités -->
-        <section class="section-activites" data-aos="fade-up">
-            <h3 class="section-title center-title"><span class="highlight">NOS</span> ACTIVITÉS</h3>
-            <div class="activites-grid">
-                <div class="activite-item">
-                    <img src="https://images.unsplash.com/photo-1518611012118-696072aa579a?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&q=80" alt="Journée Sportive">
-                    <h4>Journée Sportive <i class="fa-solid fa-heart" style="color:red;"></i></h4>
+        <!-- 2. RUBAN CHIFFRES CLÉS (KPIs) -->
+        <section class="kpi-banner" data-aos="fade-up">
+            <div class="kpi-item">
+                <div class="kpi-number">100%</div>
+                <div class="kpi-label">Filière Agronomique INP-HB</div>
+            </div>
+            <div class="kpi-item">
+                <div class="kpi-number">+8 000</div>
+                <div class="kpi-label">Fichiers, TD & Supports</div>
+            </div>
+            <div class="kpi-item">
+                <div class="kpi-number">2</div>
+                <div class="kpi-label">Niveaux d'Étude (TSA 1 & 2)</div>
+            </div>
+            <div class="kpi-item">
+                <div class="kpi-number">40+</div>
+                <div class="kpi-label">Disciplines & Spécialités</div>
+            </div>
+        </section>
+
+        <!-- 3. LES 3 PILIERS DE LA PLATEFORME (CARDS) -->
+        <section class="section-pillars" data-aos="fade-up">
+            <div class="section-header-center">
+                <span class="section-tag"><i class="fa-solid fa-cubes"></i> Nos Services</span>
+                <h2>Un Écosystème Dédié à Votre <span class="highlight">Réussite</span></h2>
+                <p>Découvrez les différents espaces conçus pour soutenir votre parcours académique au quotidien.</p>
+            </div>
+
+            <div class="pillars-grid">
+                <!-- Pilier 1 : Bibliothèque -->
+                <div class="pillar-card">
+                    <div>
+                        <div class="pillar-icon">
+                            <i class="fa-solid fa-book-bookmark"></i>
+                        </div>
+                        <h3>Bibliothèque Numérique</h3>
+                        <p>Plus de 8 000 ressources pédagogiques classées par année et matière : cours magistraux, travaux dirigés, devoirs corrigés et annales.</p>
+                        <ul>
+                            <li><i class="fa-solid fa-check"></i> 1ère Année : Sciences fondamentales</li>
+                            <li><i class="fa-solid fa-check"></i> 2ème Année : Agronomie appliquée</li>
+                            <li><i class="fa-solid fa-check"></i> Téléchargement direct & gratuit</li>
+                        </ul>
+                    </div>
+                    <a href="index.html" class="btn-card-link">Consulter la bibliothèque <i class="fa-solid fa-arrow-right"></i></a>
                 </div>
-                <div class="activite-item">
-                    <img src="https://images.unsplash.com/photo-1511795409834-ef04bbd61622?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&q=80" alt="Akwaba">
-                    <h4>Akwaba</h4>
+
+                <!-- Pilier 2 : Orientation & Grandes Écoles -->
+                <div class="pillar-card">
+                    <div>
+                        <div class="pillar-icon">
+                            <i class="fa-solid fa-compass"></i>
+                        </div>
+                        <h3>Orientation & Concours</h3>
+                        <p>Tout ce qu'il faut savoir pour préparer votre avenir : concours d'ingénieurs (Gbinzin, EGA), admissions sur titre et bourses d'études.</p>
+                        <ul>
+                            <li><i class="fa-solid fa-check"></i> Concours interne INP-HB (A2GP)</li>
+                            <li><i class="fa-solid fa-check"></i> Concours internationaux (EGA)</li>
+                            <li><i class="fa-solid fa-check"></i> Modalités & Dates d'inscription</li>
+                        </ul>
+                    </div>
+                    <a href="orientation.html" class="btn-card-link">Explorer l'orientation <i class="fa-solid fa-arrow-right"></i></a>
+                </div>
+
+                <!-- Pilier 3 : Vie Associative & Solidarité -->
+                <div class="pillar-card">
+                    <div>
+                        <div class="pillar-icon">
+                            <i class="fa-solid fa-handshake-angle"></i>
+                        </div>
+                        <h3>Vie de l'Amicale</h3>
+                        <p>Une communauté solidaire, active et fraternelle qui anime la vie étudiante à travers des activités culturelles, sportives et académiques.</p>
+                        <ul>
+                            <li><i class="fa-solid fa-check"></i> Cérémonie d'intégration Akwaba</li>
+                            <li><i class="fa-solid fa-check"></i> Journées sportives & détente</li>
+                            <li><i class="fa-solid fa-check"></i> Séminaires & conférences métier</li>
+                        </ul>
+                    </div>
+                    <a href="#activites" class="btn-card-link">Voir nos activités <i class="fa-solid fa-arrow-right"></i></a>
                 </div>
             </div>
         </section>
 
-        <!-- Section Nos Matières -->
-        <section class="section-matieres flex-row reverse" data-aos="fade-up">
-            <div class="image-content">
-                <img src="https://images.unsplash.com/photo-1509228468518-180dd4864904?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Matières" class="shadow-img portrait-img">
+        <!-- 4. SECTION ACTIVITÉS ASSOCIATIVES -->
+        <section class="section-activities" id="activites" data-aos="fade-up">
+            <div class="section-header-center">
+                <span class="section-tag"><i class="fa-solid fa-calendar-days"></i> Agenda & Événements</span>
+                <h2>La Vie Étudiante en <span class="highlight">Action</span></h2>
+                <p>L'Amicale TSA ne se limite pas aux cours : c'est aussi une expérience humaine et festive inoubliable sur le campus de l'INP-HB.</p>
             </div>
-            <div class="text-content">
-                <h3 class="section-title text-right-mobile"><span class="highlight">NOS</span> MATIERES</h3>
-                <p>La formation TSA permet aux étudiants de se préparer pour exceller dans leurs domaines techniques. Nos matières spécifiques incluent les Mathématiques et la Physique. Cependant nous avons d'autres matières fondamentales comme la Chimie, l'Informatique, l'Anglais et le Français.</p>
-                <p>Sur ce site vous trouverez des documents et cours sur chaque matière pour vous aider dans votre apprentissage.</p>
-                <a href="index.html" class="btn-yellow">Accéder à la bibliothèque</a>
+
+            <div class="activities-grid-modern">
+                <div class="activity-card">
+                    <img src="https://images.unsplash.com/photo-1511795409834-ef04bbd61622?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" alt="Cérémonie Akwaba">
+                    <div class="activity-card-body">
+                        <span class="activity-badge">Intégration</span>
+                        <h4>Cérémonie Akwaba</h4>
+                        <p>Accueil festif et chaleureux des nouveaux élèves techniciens supérieurs pour leur intégration sur le campus.</p>
+                    </div>
+                </div>
+
+                <div class="activity-card">
+                    <img src="https://images.unsplash.com/photo-1518611012118-696072aa579a?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" alt="Journée Sportive">
+                    <div class="activity-card-body">
+                        <span class="activity-badge">Sport & Santé</span>
+                        <h4>Tournois & Journées Sportives</h4>
+                        <p>Rencontres de football, fitness et cohésion d'équipe pour renforcer les liens d'amitié entre promotions.</p>
+                    </div>
+                </div>
+
+                <div class="activity-card">
+                    <img src="https://images.unsplash.com/photo-1524178232363-1fb2b075b655?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" alt="Séminaire">
+                    <div class="activity-card-body">
+                        <span class="activity-badge">Professionnel</span>
+                        <h4>Panels & Conférences Agronomiques</h4>
+                        <p>Échanges enrichissants avec des experts du secteur agro-industriel et des anciens diplômés de la filière.</p>
+                    </div>
+                </div>
             </div>
         </section>
 
-        <!-- Section Les Concours -->
-        <section class="section-concours flex-row" data-aos="fade-up">
-            <div class="text-content">
-                <h3 class="section-title"><span class="highlight">VOTRE</span> AVENIR</h3>
-                <p>Découvrez les possibilités d'intégration des grandes écoles, les concours, les passerelles et les universités accessibles aux étudiants issus de la formation TSA. Préparez au mieux votre projet professionnel et académique.</p>
-                <a href="orientation.html" class="btn-yellow">Voir l'orientation</a>
-            </div>
-            <div class="image-content flex-center">
-                <div class="logo-box">
-                    <img src="assets/images/inp.webp" alt="INP-HB" class="x-logo" style="border-radius: 8px;">
-                </div>
+        <!-- 5. BANNIÈRE APPEL À L'ACTION (CTA) -->
+        <section class="cta-banner-box" data-aos="fade-up">
+            <h2>Prêt à Réviser et Exceller en Agronomie ?</h2>
+            <p>Accédez librement à la bibliothèque collaborative de l'Amicale TSA et propulsez vos résultats scolaires dès aujourd'hui.</p>
+            <div class="cta-banner-actions">
+                <a href="index.html" class="btn-primary-green"><i class="fa-solid fa-book-open"></i> Accéder à la Bibliothèque</a>
+                <a href="orientation.html" class="btn-secondary-outline"><i class="fa-solid fa-graduation-cap"></i> Préparer les Concours</a>
             </div>
         </section>
 
@@ -111,8 +251,8 @@
     <!-- Footer -->
     <footer>
         <div class="footer-header">
-            <h3>Amicale TSA</h3>
-            <p>L'excellence au service des TSA</p>
+            <h3>Amicale des Techniciens Supérieurs & Élèves en Agronomie</h3>
+            <p>« Tous les hommes naissent égaux, mais les meilleurs deviennent agronomes. »</p>
         </div>
         
         <div class="footer-body">
@@ -126,22 +266,78 @@
             </div>
 
             <div class="footer-col">
-                <h4>Liens-utiles</h4>
+                <h4>Liens utiles</h4>
                 <ul>
-                    <li><a href="https://www.etudiant.ent.inphb.ci">Espace étudiant INPHB</a></li>
-                    <li><a href="https://www.louislegrand.fr/">Louis Le Grand</a></li>
-                    <li><a href="https://www.enseignement.gouv.ci">Ministère de l'enseignement supérieur</a></li>
+                    <li><a href="https://www.etudiant.ent.inphb.ci" target="_blank">Espace étudiant INPHB</a></li>
+                    <li><a href="https://www.louislegrand.fr/" target="_blank">Louis Le Grand</a></li>
+                    <li><a href="https://www.enseignement.gouv.ci" target="_blank">Ministère de l'Enseignement Supérieur</a></li>
                 </ul>
             </div>
         </div>
 
-        <p class="copyright">Copyright 2024 Amicale TSA. Tous droits réservés.</p>
+        <p class="copyright">© 2026 Amicale TSA Agronomie. Tous droits réservés.</p>
     </footer>
 
     <script>
         AOS.init({
             duration: 800,
             once: true
+        });
+
+        // Script Carrousel automatique et interactif
+        document.addEventListener('DOMContentLoaded', () => {
+            const slides = document.querySelectorAll('.carousel-slide');
+            const dots = document.querySelectorAll('.carousel-dot');
+            const prevBtn = document.getElementById('carouselPrev');
+            const nextBtn = document.getElementById('carouselNext');
+            let current = 0;
+            let autoInterval;
+
+            function showSlide(index) {
+                slides.forEach(s => s.classList.remove('active'));
+                dots.forEach(d => d.classList.remove('active'));
+                current = (index + slides.length) % slides.length;
+                slides[current].classList.add('active');
+                dots[current].classList.add('active');
+            }
+
+            function nextSlide() {
+                showSlide(current + 1);
+            }
+
+            function prevSlide() {
+                showSlide(current - 1);
+            }
+
+            function startAuto() {
+                autoInterval = setInterval(nextSlide, 4500);
+            }
+
+            function resetAuto() {
+                clearInterval(autoInterval);
+                startAuto();
+            }
+
+            if (nextBtn && prevBtn) {
+                nextBtn.addEventListener('click', () => {
+                    nextSlide();
+                    resetAuto();
+                });
+                prevBtn.addEventListener('click', () => {
+                    prevSlide();
+                    resetAuto();
+                });
+            }
+
+            dots.forEach(dot => {
+                dot.addEventListener('click', () => {
+                    const idx = parseInt(dot.dataset.index, 10);
+                    showSlide(idx);
+                    resetAuto();
+                });
+            });
+
+            startAuto();
         });
     </script>
 </body>

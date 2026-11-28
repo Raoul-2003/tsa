@@ -1,27 +1,31 @@
 <!DOCTYPE html>
 <html lang="fr">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Amicale TSA</title>
-    <link rel="stylesheet" href="assets/css/home.css?v=99991">
+    <title>Bibliothèque - Amicale des techniciens supérieurs et élèves techniciens supérieurs en agronomie</title>
+    <link rel="stylesheet" href="assets/css/home.css?v=99993">
+    <link rel="stylesheet" href="assets/css/library.css?v=99993">
     <script src="https://kit.fontawesome.com/9b67d40edd.js" crossorigin="anonymous"></script>
     <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
     <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  
-<link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Comfortaa:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,600;0,700;0,800;0,900;1,700&display=swap"
+        rel="stylesheet">
 </head>
+
 <body>
 
-    <!-- Header / Navbar avec sa propre image (Colisée / Biblio) -->
-    <header class="hero" style="background-image: url('assets/images/biblio.jpeg?v=1');">
+    <!-- Header / Navbar avec fond INP-HB -->
+    <header class="hero" style="background-image: url('assets/images/inphb_bg.jpg');">
         <nav class="nav-barre">
             <div class="logo">
-                <img src="assets/images/tsa.webp" alt="Amicale TSA Logo" style="border-radius: 50%;">
+                <img src="assets/images/tsa.webp" alt="Logo Amicale Agronomie">
+                <span style="font-weight: 800; font-size: 1.1rem; color: #fff; letter-spacing: 0.5px;">TSA <span
+                        style="color:#72ba20;">AGRONOMIE</span></span>
             </div>
 
             <label for="menu-toggle" class="menu-icon"><i class="fa-solid fa-bars"></i></label>
@@ -31,7 +35,9 @@
                 <ul>
                     <li><a href="accueil.html">ACCUEIL</a></li>
                     <li><a href="orientation.html">ORIENTATION</a></li>
-                    <li><a href="index.html">BIBLIOTHÈQUE</a></li>
+                    <li><a href="index.html" style="color: #72ba20;">BIBLIOTHÈQUE</a></li>
+                    <li><a href="accueil.html" class="nav-btn-highlight"><i class="fa-solid fa-house"
+                                style="margin-right:6px;"></i>Accueil</a></li>
                     <li class="social-contact">
                         <a href="#"><i class="fa-brands fa-whatsapp"></i></a>
                         <a href="mailto:contact@amicaletsa.ci"><i class="fa-thin fa-at"></i></a>
@@ -42,279 +48,141 @@
         </nav>
 
         <section class="banner-text">
-            <h2>AMICALE TSA</h2>
-            <hr>
-            <p>La plateforme des TSA</p>
-            <a href="#" class="btn-drive" target="_blank" title="Lien Google Drive à venir"><i class="fa-brands fa-google-drive"></i> Accéder au Google Drive</a>
+            <div class="hero-badge">
+                <i class="fa-solid fa-book-bookmark"></i> Hub Académique Numérique
+            </div>
+            <h1>Bibliothèque des <span class="highlight-text">Agronomes</span></h1>
+            <p class="hero-slogan">« Tous les hommes naissent égaux, mais les meilleurs deviennent agronomes. »</p>
+            <div class="banner-actions">
+                <a href="#catalogue" class="btn-primary-orange"><i class="fa-solid fa-layer-group"></i> Explorer les
+                    Cours & TD</a>
+                <a href="orientation.html" class="btn-outline-white"><i class="fa-solid fa-compass"></i> Guide
+                    d'orientation</a>
+            </div>
         </section>
     </header>
 
-    <!-- Contenu Principal -->
-    <main class="container">
-        
-        <!-- Accordéon 1ere Année -->
-        <div class="accordion-item" style="background-image: url('assets/images/ts1.jpeg');">
-            <input type="checkbox" id="btn-1" class="accordion-toggle">
-            <label for="btn-1" class="accordion-header">1ere Année</label>
-            
-            <div class="accordion-content">
-                <div class="subjects-row">
-                    <!-- Matière 1 -->
-                    <div class="subject-dropdown">
-                        <label class="subject-toggle">Maths <i class="fas fa-caret-down"></i></label>
-                        <div class="subject-menu">
-                            <div class="category">
-                                <label class="category-toggle">Cours <i class="fas fa-caret-down"></i></label>
-                                <ul class="file-list">
-                                    <li><a href="livre/Cours_Mathematiques_MPSI.pdf">Mon cours sup</a></li>
-                                    <li><a href="https://www.mediafire.com/file/.../file">Jean Marie monier analyse 2</a></li>
-                                </ul>
-                            </div>
-                            <div class="category">
-                                <label class="category-toggle">Livres <i class="fas fa-caret-down"></i></label>
-                                <ul class="file-list">
-                                    <li><a href="livre/Analyse.pdf">Jean-Marie Monier Analyse</a></li>
-                                </ul>
-                            </div>
-                            <div class="category">
-                                <label class="category-toggle">TD <i class="fas fa-caret-down"></i></label>
-                                <ul class="file-list">
-                                    <li><a href="#">(À venir)</a></li>
-                                </ul>
-                            </div>
-                        </div>
-                    </div>
+    <!-- Contenu Principal : Architecture Hub Moderne -->
+    <main class="container" id="catalogue">
 
-                    <!-- Matière 2 -->
-                    <div class="subject-dropdown">
-                        <label class="subject-toggle">Physique <i class="fas fa-caret-down"></i></label>
-                        <div class="subject-menu">
-                            <div class="category">
-                                <label class="category-toggle">Cours <i class="fas fa-caret-down"></i></label>
-                                <ul class="file-list">
-                                    <li><a href="#">Mécanique du point</a></li>
-                                    <li><a href="#">Optique géométrique</a></li>
-                                </ul>
-                            </div>
-                            <div class="category">
-                                <label class="category-toggle">Livres <i class="fas fa-caret-down"></i></label>
-                                <ul class="file-list">
-                                    <li><a href="#">(À venir)</a></li>
-                                </ul>
-                            </div>
-                            <div class="category">
-                                <label class="category-toggle">TD <i class="fas fa-caret-down"></i></label>
-                                <ul class="file-list">
-                                    <li><a href="#">(À venir)</a></li>
-                                </ul>
-                            </div>
-                        </div>
-                    </div>
+        <div class="library-hero-sub">
+            <h2>Espace Ressources & Pédagogie</h2>
+            <p>Accédez instantanément à l'ensemble des cours magistraux, travaux dirigés, devoirs corrigés et annales
+                classés par année et matière.</p>
+        </div>
 
-                    <!-- Matière 3 -->
-                    <div class="subject-dropdown">
-                        <label class="subject-toggle">Chimie <i class="fas fa-caret-down"></i></label>
-                        <div class="subject-menu">
-                            <div class="category">
-                                <label class="category-toggle">Cours <i class="fas fa-caret-down"></i></label>
-                                <ul class="file-list">
-                                    <li><a href="#">Atomistique</a></li>
-                                </ul>
-                            </div>
-                            <div class="category">
-                                <label class="category-toggle">Livres <i class="fas fa-caret-down"></i></label>
-                                <ul class="file-list">
-                                    <li><a href="#">(À venir)</a></li>
-                                </ul>
-                            </div>
-                            <div class="category">
-                                <label class="category-toggle">TD <i class="fas fa-caret-down"></i></label>
-                                <ul class="file-list">
-                                    <li><a href="#">(À venir)</a></li>
-                                </ul>
-                            </div>
-                        </div>
-                    </div>
-                    
-                    <!-- Matière 4 -->
-                    <div class="subject-dropdown">
-                        <label class="subject-toggle">Science industrielle <i class="fas fa-caret-down"></i></label>
-                        <div class="subject-menu">
-                            <div class="category">
-                                <label class="category-toggle">Cours <i class="fas fa-caret-down"></i></label>
-                                <ul class="file-list">
-                                    <li><a href="#">Bibliographies (6)</a></li>
-                                    <li><a href="#">Chap 1 Generalités</a></li>
-                                    <li><a href="#">Chap 2 Representations graphiques</a></li>
-                                    <li><a href="#">Chap 3 Décodage d'un dessin</a></li>
-                                </ul>
-                            </div>
-                            <div class="category">
-                                <label class="category-toggle">Livres <i class="fas fa-caret-down"></i></label>
-                                <ul class="file-list">
-                                    <li><a href="#">(À venir)</a></li>
-                                </ul>
-                            </div>
-                            <div class="category">
-                                <label class="category-toggle">TD <i class="fas fa-caret-down"></i></label>
-                                <ul class="file-list">
-                                    <li><a href="#">(À venir)</a></li>
-                                </ul>
-                            </div>
-                        </div>
-                    </div>
-                    
-                    <!-- Matière 5 -->
-                    <div class="subject-dropdown">
-                        <label class="subject-toggle">Informatique <i class="fas fa-caret-down"></i></label>
-                        <div class="subject-menu">
-                            <div class="category">
-                                <label class="category-toggle">Cours <i class="fas fa-caret-down"></i></label>
-                                <ul class="file-list">
-                                    <li><a href="#">Algorithmique</a></li>
-                                </ul>
-                            </div>
-                            <div class="category">
-                                <label class="category-toggle">Livres <i class="fas fa-caret-down"></i></label>
-                                <ul class="file-list">
-                                    <li><a href="#">(À venir)</a></li>
-                                </ul>
-                            </div>
-                            <div class="category">
-                                <label class="category-toggle">TD <i class="fas fa-caret-down"></i></label>
-                                <ul class="file-list">
-                                    <li><a href="#">(À venir)</a></li>
-                                </ul>
-                            </div>
-                        </div>
-                    </div>
-                </div>
+        <!-- Sélecteur Année TSA 1 / TSA 2 -->
+        <div class="level-tabs-container">
+            <button class="level-tab-btn active" data-level="TSA 1">
+                <i class="fa-solid fa-seedling"></i> 1ère Année (TSA 1)
+            </button>
+            <button class="level-tab-btn" data-level="TSA 2">
+                <i class="fa-solid fa-wheat-awn"></i> 2ème Année (TSA 2)
+            </button>
+        </div>
+
+        <!-- Panneau de Contrôle : Recherche et Filtres par Domaine -->
+        <div class="library-controls">
+            <div class="search-box-wrapper">
+                <i class="fa-solid fa-magnifying-glass"></i>
+                <input type="text" id="librarySearch" class="library-search-input"
+                    placeholder="Rechercher une matière, un chapitre, un mot-clé (ex: Biologie, Pédologie, TD, Optimisation)...">
+            </div>
+
+            <div class="filter-tags-row">
+                <span class="filter-tag-label"><i class="fa-solid fa-filter"></i> Domaine :</span>
+                <button class="filter-btn active" data-category="all">Tous les domaines</button>
+                <button class="filter-btn" data-category="bio">🌱 Sciences du Vivant & Végétal</button>
+                <button class="filter-btn" data-category="exact">📐 Sciences Exactes</button>
+                <button class="filter-btn" data-category="agro">🚜 Agronomie & Sols</button>
+                <button class="filter-btn" data-category="eco">📊 Économie & Société</button>
             </div>
         </div>
 
-        <!-- Accordéon 2e Année -->
-        <div class="accordion-item" style="background-image: url('assets/images/ts2.jpeg');">
-            <input type="checkbox" id="btn-2" class="accordion-toggle">
-            <label for="btn-2" class="accordion-header">2e Année</label>
-            <div class="accordion-content">
-                <div class="subjects-row">
-                    <div class="subject-dropdown">
-                        <label class="subject-toggle">Maths <i class="fas fa-caret-down"></i></label>
-                        <div class="subject-menu">
-                            <div class="category">
-                                <label class="category-toggle">Cours <i class="fas fa-caret-down"></i></label>
-                                <ul class="file-list">
-                                    <li><a href="Livre2/Analyse (MP) by Jean-Marie Monier (z-lib.org).pdf">Analyse (MP) Monier</a></li>
-                                </ul>
-                            </div>
-                            <div class="category">
-                                <label class="category-toggle">Livres <i class="fas fa-caret-down"></i></label>
-                                <ul class="file-list">
-                                    <li><a href="#">(À venir)</a></li>
-                                </ul>
-                            </div>
-                            <div class="category">
-                                <label class="category-toggle">TD <i class="fas fa-caret-down"></i></label>
-                                <ul class="file-list">
-                                    <li><a href="#">(À venir)</a></li>
-                                </ul>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </div>
-
-        <!-- Accordéon 3e Année -->
-        <div class="accordion-item" style="background-image: url('https://images.unsplash.com/photo-1454165804606-c3d57bc86b40?ixlib=rb-4.0.3&auto=format&fit=crop&w=1200&q=80');">
-            <input type="checkbox" id="btn-3" class="accordion-toggle">
-            <label for="btn-3" class="accordion-header">3ème Année</label>
-            <div class="accordion-content">
-                <div class="subjects-row">
-                    <div class="subject-dropdown">
-                        <label class="subject-toggle">CCINP <i class="fas fa-caret-down"></i></label>
-                        <div class="subject-menu">
-                            <div class="category">
-                                <label class="category-toggle">Cours <i class="fas fa-caret-down"></i></label>
-                                <ul class="file-list">
-                                    <li><a href="#">(À venir)</a></li>
-                                </ul>
-                            </div>
-                            <div class="category">
-                                <label class="category-toggle">Livres <i class="fas fa-caret-down"></i></label>
-                                <ul class="file-list">
-                                    <li><a href="#">(À venir)</a></li>
-                                </ul>
-                            </div>
-                            <div class="category">
-                                <label class="category-toggle">TD <i class="fas fa-caret-down"></i></label>
-                                <ul class="file-list">
-                                    <li><a href="#">(À venir)</a></li>
-                                </ul>
-                            </div>
-                            <div class="category">
-                                <label class="category-toggle">Annales <i class="fas fa-caret-down"></i></label>
-                                <ul class="file-list">
-                                    <li><a href="banque ccp/banque-ccp-avec-corriges.pdf">Banque CCP avec corrigés</a></li>
-                                </ul>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </div>
+        <!-- Grille dynamique des cartes matières -->
+        <div class="subjects-grid" id="subjectsGrid">
+            <!-- Rendu automatique via library.js -->
         </div>
 
     </main>
 
+    <!-- Modal d'affichage et téléchargement des documents d'une matière -->
+    <div class="modal-overlay" id="subjectModal">
+        <div class="modal-container">
+            <div class="modal-header">
+                <div class="modal-header-info">
+                    <h2 id="modalTitle">Matière</h2>
+                    <p id="modalDesc">Description</p>
+                </div>
+                <button class="modal-close-btn" id="modalCloseBtn" aria-label="Fermer">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+            </div>
+
+            <!-- Filtres internes : Tous / Cours / TD / Corrigés -->
+            <div class="modal-type-tabs">
+                <button class="modal-type-tab active" data-type="all">Tous les documents</button>
+                <button class="modal-type-tab" data-type="cours">📘 Supports de Cours</button>
+                <button class="modal-type-tab" data-type="td">📝 Travaux Dirigés (TD)</button>
+                <button class="modal-type-tab" data-type="corrige">📑 Corrigés & Devoirs</button>
+            </div>
+
+            <!-- Barre de filtre rapide au sein de la matière -->
+            <div class="modal-search-wrapper">
+                <i class="fa-solid fa-magnifying-glass"></i>
+                <input type="text" id="modalSearchInput" class="modal-search-input"
+                    placeholder="Filtrer dans cette matière (ex: Chapitre 1, TD 2, Devoir 2021)...">
+            </div>
+
+            <!-- Liste des fichiers -->
+            <div class="modal-body">
+                <div class="files-list" id="modalFilesList">
+                    <!-- Fichiers insérés en JS -->
+                </div>
+            </div>
+
+            <!-- Pagination et statistiques -->
+            <div class="modal-footer" id="modalPagination">
+                <!-- Inséré en JS -->
+            </div>
+        </div>
+    </div>
+
     <!-- Footer -->
     <footer>
         <div class="footer-header">
-            <h3>Amicale TSA</h3>
-            <p>L'excellence au service des TSA</p>
+            <h3>Amicale des Techniciens Supérieurs & Élèves en Agronomie</h3>
+            <p>« Tous les hommes naissent égaux, mais les meilleurs deviennent agronomes. »</p>
         </div>
-        
+
         <div class="footer-body">
             <div class="footer-col">
                 <h4>Contactez-nous</h4>
                 <ul>
                     <li><a href="#"><i class="fa-brands fa-whatsapp"></i> 07 78 41 43 51</a></li>
-                    <li><a href="mailto:contact@amicaletsa.ci"><i class="fa-thin fa-at"></i> contact@amicaletsa.ci</a></li>
+                    <li><a href="mailto:contact@amicaletsa.ci"><i class="fa-thin fa-at"></i> contact@amicaletsa.ci</a>
+                    </li>
                     <li><a href="#"><i class="fa-brands fa-instagram"></i> Instagram Amicale TSA</a></li>
                 </ul>
             </div>
 
             <div class="footer-col">
-                <h4>Liens-utiles</h4>
+                <h4>Liens utiles</h4>
                 <ul>
-                    <li><a href="https://www.etudiant.ent.inphb.ci">Espace étudiant INPHB</a></li>
-                    <li><a href="https://www.louislegrand.fr/">Louis Le Grand</a></li>
-                    <li><a href="https://www.enseignement.gouv.ci">Ministère de l'enseignement supérieur</a></li>
+                    <li><a href="https://www.etudiant.ent.inphb.ci" target="_blank">Espace étudiant INPHB</a></li>
+                    <li><a href="https://www.louislegrand.fr/" target="_blank">Louis Le Grand</a></li>
+                    <li><a href="https://www.enseignement.gouv.ci" target="_blank">Ministère de l'Enseignement
+                            Supérieur</a></li>
                 </ul>
             </div>
         </div>
 
-        <p class="copyright">Copyright 2024 Amicale TSA. Tous droits réservés.</p>
+        <p class="copyright">© 2026 Amicale TSA Agronomie. Tous droits réservés.</p>
     </footer>
 
-    <script>
-        AOS.init();
-        
-        // Gérer l'ouverture des menus (hover ou click)
-        document.querySelectorAll('.subject-toggle').forEach(item => {
-            item.addEventListener('click', event => {
-                const parent = item.parentElement;
-                parent.classList.toggle('active');
-            })
-        });
-        document.querySelectorAll('.category-toggle').forEach(item => {
-            item.addEventListener('click', event => {
-                const parent = item.parentElement;
-                parent.classList.toggle('active');
-            })
-        });
-    </script>
+    <!-- Scripts données & logique Bibliothèque (compatible direct file:// et serveur) -->
+    <script src="assets/data/library_data.js?v=99994"></script>
+    <script src="assets/js/library.js?v=99994"></script>
 </body>
+
 </html>
-
-
-

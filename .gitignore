@@ -1,0 +1,12 @@
+# Exclure les gros dossiers de stockage local (11+ Go) pour respecter les quotas GitHub (100MB max par fichier) et Vercel
+DOC TSA1/
+TSA 2/
+*.zip
+*.tar.gz
+*.exe
+
+# Fichiers système & IDE
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
