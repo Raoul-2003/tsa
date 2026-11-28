@@ -19,10 +19,11 @@
     font-size: 1.1rem;
 }
 
-/* Onglets de sélection TSA 1 / TSA 2 */
+/* Onglets de sélection TSA 1 / TSA 2 / TSA 3 */
 .level-tabs-container {
     display: flex;
     justify-content: center;
+    flex-wrap: wrap;
     gap: 16px;
     margin-bottom: 35px;
 }

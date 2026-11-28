@@ -31839,5 +31839,97 @@ window.libraryData = {
         }
       ]
     }
+  ],
+  "TSA 3": [
+    {
+      "id": "tsa3_gopa",
+      "title": "GOPA & Comptabilité",
+      "category": "eco",
+      "icon": "fa-people-group",
+      "desc": "Gestion des organisations professionnelles agricoles, comptabilité, fiscalité et coopératives.",
+      "filter_keys": ["gopa", "comptabilité", "fiscalité", "coopérative", "gestion"],
+      "files_count": 1,
+      "files": [
+        {
+          "name": "Ouvrir tous les supports GOPA",
+          "path": "https://drive.google.com/drive/folders/142BcIvAsdEVz3gHHLyE2TkhVh5zy2zhN",
+          "type": "cours",
+          "kind": "folder",
+          "folder": "TSA 3 / GOPA"
+        }
+      ]
+    },
+    {
+      "id": "tsa3_irrigation",
+      "title": "Irrigation & Hydraulique",
+      "category": "agro",
+      "icon": "fa-droplet",
+      "desc": "Irrigation gravitaire et sous pression, hydraulique, dimensionnement et outils de conception.",
+      "filter_keys": ["irrigation", "hydraulique", "eau", "dimensionnement", "cropwat"],
+      "files_count": 1,
+      "files": [
+        {
+          "name": "Ouvrir tous les supports d’irrigation",
+          "path": "https://drive.google.com/drive/folders/1NAO2df1FdOAApDJoGCZqqgK7PGDywStk",
+          "type": "cours",
+          "kind": "folder",
+          "folder": "TSA 3 / Irrigation"
+        }
+      ]
+    },
+    {
+      "id": "tsa3_technologie_alimentaire",
+      "title": "Technologie Alimentaire",
+      "category": "agro",
+      "icon": "fa-flask",
+      "desc": "Cours et ressources de technologie alimentaire pour l’année TSA 3.",
+      "filter_keys": ["technologie alimentaire", "ta", "transformation", "alimentaire"],
+      "files_count": 1,
+      "files": [
+        {
+          "name": "Ouvrir tous les supports de technologie alimentaire",
+          "path": "https://drive.google.com/drive/folders/1dxIHNfKsMcFpb3NfvNM7ezAMlE_lvq8h",
+          "type": "cours",
+          "kind": "folder",
+          "folder": "TSA 3 / Technologie alimentaire"
+        }
+      ]
+    },
+    {
+      "id": "tsa3_agf",
+      "title": "Agriculture & Foresterie",
+      "category": "agro",
+      "icon": "fa-tree",
+      "desc": "Agroforesterie, gestion forestière, droit, construction rurale et management agricole.",
+      "filter_keys": ["foresterie", "agroforesterie", "agriculture", "gestion", "rurale"],
+      "files_count": 1,
+      "files": [
+        {
+          "name": "Ouvrir tous les supports agriculture & foresterie",
+          "path": "https://drive.google.com/drive/folders/1PZP5duJYS8Wia_BmezvDRR4FtEVS2m7d",
+          "type": "cours",
+          "kind": "folder",
+          "folder": "TSA 3 / Agriculture & Foresterie"
+        }
+      ]
+    },
+    {
+      "id": "tsa3_cultures_perennes",
+      "title": "Cultures Pérennes",
+      "category": "bio",
+      "icon": "fa-leaf",
+      "desc": "Ressources de culture et de production pour les spéculations pérennes.",
+      "filter_keys": ["cultures pérennes", "production", "plantation", "végétal"],
+      "files_count": 1,
+      "files": [
+        {
+          "name": "Ouvrir tous les supports de cultures pérennes",
+          "path": "https://drive.google.com/drive/folders/1rATInF7ZrVJEAKvhQk40Q7KX3lM2034f",
+          "type": "cours",
+          "kind": "folder",
+          "folder": "TSA 3 / Cultures pérennes"
+        }
+      ]
+    }
   ]
 };

@@ -71,6 +71,20 @@ const categoryLabels = {
     'eco': 'Éco & Humaines'
 };
 
+function getFileAction(file) {
+    const isExternal = /^https?:\/\//i.test(file.path);
+    const isFolder = file.kind === 'folder';
+    const label = isFolder ? 'Voir le dossier' : (isExternal ? 'Ouvrir' : 'Télécharger');
+    const icon = isFolder ? 'fa-folder-open' : (isExternal ? 'fa-arrow-up-right-from-square' : 'fa-download');
+    const downloadAttribute = isExternal ? '' : ' download';
+
+    return `
+        <a href="${encodeURI(file.path)}" class="btn-file-open"${downloadAttribute} target="_blank" rel="noopener noreferrer">
+            <i class="fa-solid ${icon}"></i> ${label}
+        </a>
+    `;
+}
+
 // Affichage des cartes de matières ou des résultats de fichiers directs
 function renderSubjects() {
     const grid = document.getElementById('subjectsGrid');
@@ -138,9 +152,10 @@ function renderSubjects() {
                 <div class="files-list">
                     ${previewFiles.map(f => {
                         const ext = f.name.split('.').pop().toLowerCase();
-                        let icon = 'fa-file-pdf';
+                        let icon = f.kind === 'folder' ? 'fa-folder-open' : 'fa-file-pdf';
                         let badgeColor = '#5a9e1a';
-                        if (['xlsx', 'xls', 'csv'].includes(ext)) { icon = 'fa-file-excel'; badgeColor = '#217346'; }
+                        if (f.kind === 'folder') { badgeColor = '#72ba20'; }
+                        else if (['xlsx', 'xls', 'csv'].includes(ext)) { icon = 'fa-file-excel'; badgeColor = '#217346'; }
                         else if (['pptx', 'ppt'].includes(ext)) { icon = 'fa-file-powerpoint'; badgeColor = '#b7472a'; }
                         else if (['docx', 'doc'].includes(ext)) { icon = 'fa-file-word'; badgeColor = '#2b579a'; }
                         return `
@@ -155,9 +170,7 @@ function renderSubjects() {
                                     </div>
                                 </div>
                                 <div class="file-actions">
-                                    <a href="${encodeURI(f.path)}" class="btn-file-open" download target="_blank">
-                                        <i class="fa-solid fa-download"></i> Télécharger
-                                    </a>
+                                    ${getFileAction(f)}
                                 </div>
                             </div>
                         `;
@@ -173,7 +186,13 @@ function renderSubjects() {
     }
 
     // Affichage des cartes de matières
-    html += filteredSubjects.map(sub => `
+    html += filteredSubjects.map(sub => {
+        const allFolders = sub.files?.length && sub.files.every(file => file.kind === 'folder');
+        const resourceLabel = allFolders
+            ? `${sub.files_count} dossier${sub.files_count > 1 ? 's' : ''}`
+            : `${sub.files_count} documents`;
+
+        return `
         <div class="subject-card" data-id="${sub.id}">
             <div>
                 <div class="subject-card-top">
@@ -187,14 +206,15 @@ function renderSubjects() {
             </div>
             <div class="subject-card-footer">
                 <span class="files-count-badge">
-                    <i class="fa-solid fa-file-circle-check"></i> ${sub.files_count} documents
+                    <i class="fa-solid ${allFolders ? 'fa-folder-open' : 'fa-file-circle-check'}"></i> ${resourceLabel}
                 </span>
                 <button class="btn-open-subject">
                     Consulter <i class="fa-solid fa-arrow-right"></i>
                 </button>
             </div>
         </div>
-    `).join('');
+    `;
+    }).join('');
 
     grid.innerHTML = html;
 
@@ -255,8 +275,10 @@ function openModal(subject) {
         t.classList.toggle('active', t.dataset.type === 'all');
     });
 
+    const allFolders = subject.files?.length && subject.files.every(file => file.kind === 'folder');
+    const totalLabel = allFolders ? 'dossier' : 'fichier';
     document.getElementById('modalTitle').textContent = subject.title;
-    document.getElementById('modalDesc').textContent = `${subject.desc} • Niveau : ${currentLevel} • Total : ${subject.files_count} fichier(s)`;
+    document.getElementById('modalDesc').textContent = `${subject.desc} • Niveau : ${currentLevel} • Total : ${subject.files_count} ${totalLabel}(s)`;
 
     renderModalFiles();
 
@@ -304,9 +326,10 @@ function renderModalFiles() {
 
     container.innerHTML = paginatedFiles.map(f => {
         const ext = f.name.split('.').pop().toLowerCase();
-        let icon = 'fa-file-pdf';
+        let icon = f.kind === 'folder' ? 'fa-folder-open' : 'fa-file-pdf';
         let badgeColor = '#5a9e1a';
-        if (['xlsx', 'xls', 'csv'].includes(ext)) { icon = 'fa-file-excel'; badgeColor = '#217346'; }
+        if (f.kind === 'folder') { badgeColor = '#72ba20'; }
+        else if (['xlsx', 'xls', 'csv'].includes(ext)) { icon = 'fa-file-excel'; badgeColor = '#217346'; }
         else if (['pptx', 'ppt'].includes(ext)) { icon = 'fa-file-powerpoint'; badgeColor = '#b7472a'; }
         else if (['docx', 'doc'].includes(ext)) { icon = 'fa-file-word'; badgeColor = '#2b579a'; }
         else if (['jpg', 'jpeg', 'png', 'webp'].includes(ext)) { icon = 'fa-file-image'; badgeColor = '#a855f7'; }
@@ -331,9 +354,7 @@ function renderModalFiles() {
                     </div>
                 </div>
                 <div class="file-actions">
-                    <a href="${encodeURI(f.path)}" class="btn-file-open" download target="_blank">
-                        <i class="fa-solid fa-download"></i> Télécharger
-                    </a>
+                    ${getFileAction(f)}
                 </div>
             </div>
         `;
