@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="robots" content="noindex, nofollow">
+    <title>Administration · TSA Agronomie</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Playfair+Display:wght@700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="assets/css/admin.css?v=1">
+    <script src="https://kit.fontawesome.com/9b67d40edd.js" crossorigin="anonymous"></script>
+</head>
+<body class="admin-body">
+    <main class="admin-shell">
+        <a class="admin-brand" href="index.html" aria-label="Retour à la bibliothèque TSA">
+            <img src="assets/images/tsa.webp" alt="Logo TSA Agronomie">
+            <span>TSA <strong>AGRONOMIE</strong></span>
+        </a>
+
+        <section class="admin-login-card" id="loginPanel">
+            <span class="admin-eyebrow"><i class="fa-solid fa-shield-halved"></i> Accès protégé</span>
+            <h1>Administration</h1>
+            <p>Connectez-vous avec le compte autorisé à gérer la bibliothèque.</p>
+
+            <form id="loginForm" class="admin-form">
+                <label for="loginEmail">Adresse e-mail</label>
+                <input id="loginEmail" type="email" autocomplete="email" required placeholder="admin@exemple.com">
+
+                <label for="loginPassword">Mot de passe</label>
+                <input id="loginPassword" type="password" autocomplete="current-password" required placeholder="••••••••">
+
+                <button type="submit" class="admin-primary-btn"><i class="fa-solid fa-right-to-bracket"></i> Se connecter</button>
+            </form>
+            <p class="admin-message" id="loginMessage" role="status"></p>
+        </section>
+
+        <section class="admin-dashboard" id="dashboard" hidden>
+            <header class="dashboard-header">
+                <div>
+                    <span class="admin-eyebrow"><i class="fa-solid fa-lock"></i> Session administrateur</span>
+                    <h1>Gérer la bibliothèque</h1>
+                    <p id="adminIdentity"></p>
+                </div>
+                <div class="dashboard-actions">
+                    <a class="admin-secondary-btn" href="index.html"><i class="fa-solid fa-arrow-up-right-from-square"></i> Voir le site</a>
+                    <button class="admin-secondary-btn" id="logoutBtn" type="button"><i class="fa-solid fa-arrow-right-from-bracket"></i> Déconnexion</button>
+                </div>
+            </header>
+
+            <p class="admin-message" id="dashboardMessage" role="status"></p>
+
+            <div class="admin-workspace">
+                <section class="editor-card">
+                    <div class="card-heading">
+                        <div>
+                            <span>Éditeur</span>
+                            <h2 id="formHeading">Ajouter une matière</h2>
+                        </div>
+                        <button id="resetFormBtn" type="button" class="text-btn">Nouveau</button>
+                    </div>
+
+                    <form id="subjectForm" class="admin-form editor-form">
+                        <div class="form-grid">
+                            <div>
+                                <label for="subjectLevel">Niveau</label>
+                                <select id="subjectLevel" required>
+                                    <option value="TSA 1">TSA 1</option>
+                                    <option value="TSA 2">TSA 2</option>
+                                    <option value="TSA 3">TSA 3</option>
+                                </select>
+                            </div>
+                            <div>
+                                <label for="subjectCategory">Domaine</label>
+                                <select id="subjectCategory" required>
+                                    <option value="agro">Agronomie & Sol</option>
+                                    <option value="bio">Végétal & Vivant</option>
+                                    <option value="exact">Sciences exactes</option>
+                                    <option value="eco">Économie & humaines</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <label for="subjectId">Identifiant technique</label>
+                        <input id="subjectId" required pattern="[a-z0-9_-]+" placeholder="ex. tsa3_hydraulique">
+                        <small>Lettres minuscules, chiffres, tirets et underscores uniquement.</small>
+
+                        <label for="subjectTitle">Titre</label>
+                        <input id="subjectTitle" required placeholder="ex. Hydraulique agricole">
+
+                        <label for="subjectIcon">Icône Font Awesome</label>
+                        <input id="subjectIcon" value="fa-book-open" required placeholder="ex. fa-droplet">
+
+                        <label for="subjectDescription">Description</label>
+                        <textarea id="subjectDescription" required rows="3" placeholder="Une courte présentation de la matière."></textarea>
+
+                        <label for="subjectKeywords">Mots-clés de recherche</label>
+                        <input id="subjectKeywords" placeholder="hydraulique, eau, irrigation">
+
+                        <label for="subjectFiles">Ressources (format JSON)</label>
+                        <textarea id="subjectFiles" required rows="9" spellcheck="false" placeholder='[{"name":"Cours 1.pdf","path":"https://...","type":"cours","folder":"Hydraulique"}]'></textarea>
+                        <small>Types possibles : <code>cours</code>, <code>td</code>, <code>corrige</code>, <code>livre</code>. Pour un dossier Drive, ajoute <code>"kind": "folder"</code>.</small>
+
+                        <div class="form-actions">
+                            <button type="submit" class="admin-primary-btn"><i class="fa-solid fa-floppy-disk"></i> Enregistrer</button>
+                            <button id="deleteBtn" type="button" class="admin-danger-btn" hidden><i class="fa-solid fa-trash"></i> Supprimer</button>
+                        </div>
+                    </form>
+                </section>
+
+                <section class="resources-card">
+                    <div class="card-heading">
+                        <div>
+                            <span>Contenu</span>
+                            <h2>Matières disponibles</h2>
+                        </div>
+                        <span class="resource-total" id="resourceTotal">0</span>
+                    </div>
+                    <label class="sr-only" for="subjectSearch">Rechercher une matière</label>
+                    <div class="resource-search">
+                        <i class="fa-solid fa-magnifying-glass"></i>
+                        <input id="subjectSearch" type="search" placeholder="Rechercher une matière…">
+                    </div>
+                    <div class="resource-list" id="subjectList"></div>
+                </section>
+            </div>
+        </section>
+    </main>
+
+    <script src="assets/data/library_data.js?v=99995"></script>
+    <script type="module" src="assets/js/admin.js?v=1"></script>
+</body>
+</html>
+

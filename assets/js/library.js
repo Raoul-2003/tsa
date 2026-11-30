@@ -10,6 +10,12 @@ let modalSearchTerm = '';
 let currentPage = 1;
 const itemsPerPage = 25;
 
+function escapeHtml(value = '') {
+    return String(value).replace(/[&<>'"]/g, (character) => ({
+        '&': '&amp;', '<': '&lt;', '>': '&gt;', "'": '&#39;', '"': '&quot;'
+    }[character]));
+}
+
 function startLibrary() {
     initTabs();
     initFilters();
@@ -17,6 +23,10 @@ function startLibrary() {
     initModal();
     renderSubjects();
 }
+
+window.addEventListener('library-data-updated', () => {
+    if (document.readyState !== 'loading') renderSubjects();
+});
 
 if (document.readyState === 'loading') {
     document.addEventListener('DOMContentLoaded', startLibrary);
@@ -72,14 +82,18 @@ const categoryLabels = {
 };
 
 function getFileAction(file) {
-    const isExternal = /^https?:\/\//i.test(file.path);
+    const rawPath = String(file.path || '').trim().replace(/\\/g, '/');
+    const isExternal = /^https?:\/\//i.test(rawPath);
+    const isSafePath = (isExternal || !/^[a-z][a-z\d+.-]*:/i.test(rawPath))
+        && !rawPath.startsWith('//');
+    if (!isSafePath) return '<span class="btn-file-open" aria-disabled="true">Lien indisponible</span>';
     const isFolder = file.kind === 'folder';
     const label = isFolder ? 'Voir le dossier' : (isExternal ? 'Ouvrir' : 'Télécharger');
     const icon = isFolder ? 'fa-folder-open' : (isExternal ? 'fa-arrow-up-right-from-square' : 'fa-download');
     const downloadAttribute = isExternal ? '' : ' download';
 
     return `
-        <a href="${encodeURI(file.path)}" class="btn-file-open"${downloadAttribute} target="_blank" rel="noopener noreferrer">
+        <a href="${escapeHtml(encodeURI(rawPath))}" class="btn-file-open"${downloadAttribute} target="_blank" rel="noopener noreferrer">
             <i class="fa-solid ${icon}"></i> ${label}
         </a>
     `;
@@ -127,7 +141,7 @@ function renderSubjects() {
         grid.innerHTML = `
             <div style="grid-column: 1 / -1; text-align: center; padding: 60px 20px;">
                 <i class="fa-solid fa-folder-open" style="font-size: 3rem; color: #374151; margin-bottom: 16px;"></i>
-                <p style="color: #9ca3af; font-size: 1.15rem;">Aucun document ni matière ne correspond à « <strong style="color: #72ba20;">${currentSearchTerm}</strong> ».</p>
+                <p style="color: #9ca3af; font-size: 1.15rem;">Aucun document ni matière ne correspond à « <strong style="color: #72ba20;">${escapeHtml(currentSearchTerm)}</strong> ».</p>
                 <button onclick="document.getElementById('librarySearch').value=''; document.getElementById('librarySearch').dispatchEvent(new Event('input'));" class="pag-btn" style="margin-top: 15px;">
                     <i class="fa-solid fa-rotate-left"></i> Réinitialiser la recherche
                 </button>
@@ -145,7 +159,7 @@ function renderSubjects() {
             <div style="grid-column: 1 / -1; margin-bottom: 25px; background: #151d17; border: 1px solid rgba(114, 186, 32, 0.3); border-radius: 18px; padding: 22px;">
                 <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 15px;">
                     <h3 style="color: #ffffff; font-size: 1.25rem; font-family: 'Playfair Display', serif;">
-                        <i class="fa-solid fa-bolt" style="color: #72ba20; margin-right: 8px;"></i> ${directMatchingFiles.length} document(s) trouvé(s) pour « <span style="color: #8edc34;">${currentSearchTerm}</span> »
+                        <i class="fa-solid fa-bolt" style="color: #72ba20; margin-right: 8px;"></i> ${directMatchingFiles.length} document(s) trouvé(s) pour « <span style="color: #8edc34;">${escapeHtml(currentSearchTerm)}</span> »
                     </h3>
                     <span style="font-size: 0.85rem; color: #9ca3af;">Cliquez sur Télécharger ou ouvrez la matière</span>
                 </div>
@@ -163,9 +177,9 @@ function renderSubjects() {
                                 <div class="file-info">
                                     <i class="fa-solid ${icon} file-icon" style="color: ${badgeColor};"></i>
                                     <div style="overflow: hidden;">
-                                        <span class="file-title" title="${f.name}">${f.name}</span>
+                                        <span class="file-title" title="${escapeHtml(f.name)}">${escapeHtml(f.name)}</span>
                                         <div style="font-size: 0.75rem; color: #6b7280; margin-top: 2px;">
-                                            <span style="color: #72ba20; font-weight: 600;">${f.subjectTitle}</span> • Dossier : ${f.folder || 'Général'}
+                                            <span style="color: #72ba20; font-weight: 600;">${escapeHtml(f.subjectTitle)}</span> • Dossier : ${escapeHtml(f.folder || 'Général')}
                                         </div>
                                     </div>
                                 </div>
@@ -189,24 +203,24 @@ function renderSubjects() {
     html += filteredSubjects.map(sub => {
         const allFolders = sub.files?.length && sub.files.every(file => file.kind === 'folder');
         const resourceLabel = allFolders
-            ? `${sub.files_count} dossier${sub.files_count > 1 ? 's' : ''}`
-            : `${sub.files_count} documents`;
+            ? `${Number(sub.files_count) || 0} dossier${sub.files_count > 1 ? 's' : ''}`
+            : `${Number(sub.files_count) || 0} documents`;
 
         return `
-        <div class="subject-card" data-id="${sub.id}">
+        <div class="subject-card" data-id="${escapeHtml(sub.id)}">
             <div>
                 <div class="subject-card-top">
                     <div class="subject-icon-box">
-                        <i class="fa-solid ${sub.icon}"></i>
+                        <i class="fa-solid ${escapeHtml(sub.icon)}"></i>
                     </div>
-                    <span class="badge-category">${categoryLabels[sub.category] || sub.category}</span>
+                    <span class="badge-category">${escapeHtml(categoryLabels[sub.category] || sub.category)}</span>
                 </div>
-                <h3>${sub.title}</h3>
-                <p>${sub.desc}</p>
+                <h3>${escapeHtml(sub.title)}</h3>
+                <p>${escapeHtml(sub.desc)}</p>
             </div>
             <div class="subject-card-footer">
                 <span class="files-count-badge">
-                    <i class="fa-solid ${allFolders ? 'fa-folder-open' : 'fa-file-circle-check'}"></i> ${resourceLabel}
+                    <i class="fa-solid ${allFolders ? 'fa-folder-open' : 'fa-file-circle-check'}"></i> ${escapeHtml(resourceLabel)}
                 </span>
                 <button class="btn-open-subject">
                     Consulter <i class="fa-solid fa-arrow-right"></i>
@@ -347,9 +361,9 @@ function renderModalFiles() {
                 <div class="file-info">
                     <i class="fa-solid ${icon} file-icon" style="color: ${badgeColor};"></i>
                     <div style="overflow: hidden;">
-                        <span class="file-title" title="${f.name}">${f.name}</span>
+                        <span class="file-title" title="${escapeHtml(f.name)}">${escapeHtml(f.name)}</span>
                         <div style="font-size: 0.75rem; color: #6b7280; margin-top: 2px;">
-                            <span style="color: #8edc34;">[${typeLabel}]</span> • Dossier : ${f.folder || 'Général'}
+                            <span style="color: #8edc34;">[${typeLabel}]</span> • Dossier : ${escapeHtml(f.folder || 'Général')}
                         </div>
                     </div>
                 </div>
