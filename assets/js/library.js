@@ -88,8 +88,31 @@ function getFileAction(file) {
         && !rawPath.startsWith('//');
     if (!isSafePath) return '<span class="btn-file-open" aria-disabled="true">Lien indisponible</span>';
     const isFolder = file.kind === 'folder';
-    const label = isFolder ? 'Voir le dossier' : (isExternal ? 'Ouvrir' : 'Télécharger');
-    const icon = isFolder ? 'fa-folder-open' : (isExternal ? 'fa-arrow-up-right-from-square' : 'fa-download');
+    if (isFolder) {
+        return `
+            <a href="${escapeHtml(encodeURI(rawPath))}" class="btn-file-open" target="_blank" rel="noopener noreferrer">
+                <i class="fa-solid fa-folder-open"></i> Voir le dossier
+            </a>
+        `;
+    }
+
+    const driveFileMatch = rawPath.match(/^https:\/\/drive\.google\.com\/file\/d\/([a-zA-Z0-9_-]+)/);
+    if (driveFileMatch) {
+        const fileId = driveFileMatch[1];
+        const viewUrl = `https://drive.google.com/file/d/${fileId}/view?usp=sharing`;
+        const downloadUrl = `https://drive.google.com/uc?export=download&id=${fileId}`;
+        return `
+            <a href="${escapeHtml(viewUrl)}" class="btn-file-open" target="_blank" rel="noopener noreferrer" title="Aperçu dans Google Drive">
+                <i class="fa-solid fa-arrow-up-right-from-square"></i> Ouvrir
+            </a>
+            <a href="${escapeHtml(downloadUrl)}" class="btn-file-open" target="_blank" rel="noopener noreferrer" title="Téléchargement direct">
+                <i class="fa-solid fa-download"></i> Télécharger
+            </a>
+        `;
+    }
+
+    const label = isExternal ? 'Ouvrir' : 'Télécharger';
+    const icon = isExternal ? 'fa-arrow-up-right-from-square' : 'fa-download';
     const downloadAttribute = isExternal ? '' : ' download';
 
     return `
