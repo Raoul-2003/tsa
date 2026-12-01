@@ -19,7 +19,6 @@
 
 <body>
 
-    <!-- Header / Navbar avec background INP-HB -->
     <header class="hero hero-accueil" style="background-image: url('assets/images/inphb_bg.jpg');">
         <nav class="nav-barre">
             <div class="logo">
@@ -78,10 +77,8 @@
         </section>
     </header>
 
-    <!-- Contenu Principal : Architecture Pro & Institutionnelle -->
     <main class="accueil-container">
 
-        <!-- 1. SECTION PRÉSENTATION & CARROUSEL DES ÉTUDIANTS -->
         <section class="section-about" data-aos="fade-up">
             <div class="about-grid">
                 <div class="about-text">
@@ -118,7 +115,6 @@
                 </div>
 
                 <div class="about-visual">
-                    <!-- Carrousel avec les photos réelles de l'Amicale -->
                     <div class="carousel-wrapper" id="amicaleCarousel">
                         <div class="carousel-slides">
                             <img src="assets/images/WhatsApp Image 2026-11-26 at 21.02.27.jpeg"
@@ -150,7 +146,6 @@
             </div>
         </section>
 
-        <!-- 2. RUBAN CHIFFRES CLÉS (KPIs) -->
         <section class="kpi-banner" data-aos="fade-up">
             <div class="kpi-item">
                 <div class="kpi-number">100%</div>
@@ -170,7 +165,6 @@
             </div>
         </section>
 
-        <!-- 3. LES 3 PILIERS DE LA PLATEFORME (CARDS) -->
         <section class="section-pillars" data-aos="fade-up">
             <div class="section-header-center">
                 <span class="section-tag"><i class="fa-solid fa-cubes"></i> Nos Services</span>
@@ -179,7 +173,6 @@
             </div>
 
             <div class="pillars-grid">
-                <!-- Pilier 1 : Bibliothèque -->
                 <div class="pillar-card">
                     <div>
                         <div class="pillar-icon">
@@ -198,7 +191,6 @@
                             class="fa-solid fa-arrow-right"></i></a>
                 </div>
 
-                <!-- Pilier 2 : Orientation & Grandes Écoles -->
                 <div class="pillar-card">
                     <div>
                         <div class="pillar-icon">
@@ -217,7 +209,6 @@
                             class="fa-solid fa-arrow-right"></i></a>
                 </div>
 
-                <!-- Pilier 3 : Vie Associative & Solidarité -->
                 <div class="pillar-card">
                     <div>
                         <div class="pillar-icon">
@@ -238,7 +229,6 @@
             </div>
         </section>
 
-        <!-- 4. SECTION ACTIVITÉS ASSOCIATIVES -->
         <section class="section-activities" id="activites" data-aos="fade-up">
             <div class="section-header-center">
                 <span class="section-tag"><i class="fa-solid fa-calendar-days"></i> Agenda & Événements</span>
@@ -283,7 +273,6 @@
             </div>
         </section>
 
-        <!-- 5. BANNIÈRE APPEL À L'ACTION (CTA) -->
         <section class="cta-banner-box" data-aos="fade-up">
             <h2>Prêt à Réviser et Exceller en Agronomie ?</h2>
             <p>Accédez librement à la bibliothèque collaborative de l'Amicale TSA et propulsez vos résultats scolaires
@@ -298,7 +287,6 @@
 
     </main>
 
-    <!-- Footer -->
     <footer>
         <div class="footer-header">
             <h3>Amicale des Techniciens Supérieurs & Élèves en Agronomie</h3>
@@ -337,7 +325,6 @@
             once: true
         });
 
-        // Script Carrousel automatique et interactif
         document.addEventListener('DOMContentLoaded', () => {
             const slides = document.querySelectorAll('.carousel-slide');
             const dots = document.querySelectorAll('.carousel-dot');

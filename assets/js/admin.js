@@ -1,6 +1,6 @@
 import { auth, db, firebaseEnabled } from './firebase-config.js';
 import { onAuthStateChanged, signInWithEmailAndPassword, signOut } from 'https://www.gstatic.com/firebasejs/13.4.0/firebase-auth.js';
-import { collection, deleteDoc, doc, getDoc, onSnapshot, serverTimestamp, setDoc } from 'https://www.gstatic.com/firebasejs/13.4.0/firebase-firestore.js';
+import { collection, deleteDoc, doc, onSnapshot, serverTimestamp, setDoc } from 'https://www.gstatic.com/firebasejs/13.4.0/firebase-firestore.js';
 
 const loginPanel = document.getElementById('loginPanel');
 const dashboard = document.getElementById('dashboard');
@@ -246,7 +246,6 @@ async function handleAuthState(user) {
     }
 
     try {
-        // Mode direct : tout utilisateur authentifié dans Firebase Auth avec succès accède à l'administration
         currentAdmin = user;
         adminIdentity.textContent = user.email || 'Administrateur TSA';
         loginPanel.hidden = true;

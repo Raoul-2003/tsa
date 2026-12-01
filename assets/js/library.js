@@ -1,4 +1,3 @@
-// Données globales chargées via assets/data/library_data.js
 const getLibraryData = () => window.libraryData || {};
 
 let currentLevel = 'TSA 1';
@@ -34,7 +33,6 @@ if (document.readyState === 'loading') {
     startLibrary();
 }
 
-// Gestion des onglets TSA 1 / TSA 2
 function initTabs() {
     const tabButtons = document.querySelectorAll('.level-tab-btn');
     tabButtons.forEach(btn => {
@@ -49,7 +47,6 @@ function initTabs() {
     });
 }
 
-// Filtres de catégories
 function initFilters() {
     const filterButtons = document.querySelectorAll('.filter-btn');
     filterButtons.forEach(btn => {
@@ -62,7 +59,6 @@ function initFilters() {
     });
 }
 
-// Recherche instantanée
 function initSearch() {
     const searchInput = document.getElementById('librarySearch');
     if (searchInput) {
@@ -73,7 +69,6 @@ function initSearch() {
     }
 }
 
-// Catégories mapping
 const categoryLabels = {
     'bio': 'Végétal & Vivant',
     'exact': 'Sciences Exactes',
@@ -122,7 +117,6 @@ function getFileAction(file) {
     `;
 }
 
-// Affichage des cartes de matières ou des résultats de fichiers directs
 function renderSubjects() {
     const grid = document.getElementById('subjectsGrid');
     if (!grid) return;
@@ -130,10 +124,8 @@ function renderSubjects() {
     const libraryData = getLibraryData();
     const subjects = libraryData[currentLevel] || [];
     
-    // Si l'utilisateur tape une recherche, on vérifie si des fichiers correspondent directement
     const isSearching = Boolean(currentSearchTerm);
     
-    // 1. Filtrer les matières
     const filteredSubjects = subjects.filter(sub => {
         const matchesCategory = currentCategoryFilter === 'all' || sub.category === currentCategoryFilter;
         if (!matchesCategory) return false;
@@ -144,7 +136,6 @@ function renderSubjects() {
             (sub.files && sub.files.some(f => f.name.toLowerCase().includes(currentSearchTerm) || f.type.toLowerCase().includes(currentSearchTerm)));
     });
 
-    // 2. Si on cherche un mot-clé précis (comme "TD", "cours", "examen", "maths"), rassembler aussi les fichiers correspondants
     let directMatchingFiles = [];
     if (isSearching) {
         subjects.forEach(sub => {
@@ -175,7 +166,6 @@ function renderSubjects() {
 
     let html = '';
 
-    // Si on a des fichiers directs trouvés (ex: recherche "TD")
     if (isSearching && directMatchingFiles.length > 0) {
         const previewFiles = directMatchingFiles.slice(0, 15);
         html += `
@@ -222,7 +212,6 @@ function renderSubjects() {
         `;
     }
 
-    // Affichage des cartes de matières
     html += filteredSubjects.map(sub => {
         const allFolders = sub.files?.length && sub.files.every(file => file.kind === 'folder');
         const resourceLabel = allFolders
@@ -255,7 +244,6 @@ function renderSubjects() {
 
     grid.innerHTML = html;
 
-    // Événement clic sur une carte
     grid.querySelectorAll('.subject-card').forEach(card => {
         card.addEventListener('click', () => {
             const id = card.dataset.id;
@@ -267,7 +255,6 @@ function renderSubjects() {
     });
 }
 
-// Gestion du Modal
 function initModal() {
     const modal = document.getElementById('subjectModal');
     const closeBtn = document.getElementById('modalCloseBtn');
@@ -337,7 +324,6 @@ function renderModalFiles() {
 
     const files = currentSubject.files || [];
     
-    // Filtrage par type et par recherche interne
     const filteredFiles = files.filter(f => {
         const matchesType = currentModalFilter === 'all' || f.type === currentModalFilter;
         const matchesSearch = !modalSearchTerm || f.name.toLowerCase().includes(modalSearchTerm);
@@ -355,7 +341,6 @@ function renderModalFiles() {
         return;
     }
 
-    // Pagination
     const totalPages = Math.ceil(filteredFiles.length / itemsPerPage);
     if (currentPage > totalPages) currentPage = totalPages;
     const startIndex = (currentPage - 1) * itemsPerPage;
@@ -373,7 +358,6 @@ function renderModalFiles() {
         else if (['mp4', 'avi', 'mkv'].includes(ext)) { icon = 'fa-file-video'; badgeColor = '#06b6d4'; }
         else if (['zip', 'rar'].includes(ext)) { icon = 'fa-file-zipper'; badgeColor = '#eab308'; }
 
-        // Badge type
         let typeLabel = 'Support de cours';
         if (f.type === 'td') typeLabel = 'TD / Exercice';
         else if (f.type === 'corrige') typeLabel = 'Corrigé / Devoir';
@@ -397,7 +381,6 @@ function renderModalFiles() {
         `;
     }).join('');
 
-    // Rendu pagination si plus d'une page
     if (paginationContainer) {
         if (totalPages > 1) {
             paginationContainer.innerHTML = `

@@ -19,7 +19,6 @@
 
 <body>
 
-    <!-- Header / Navbar avec fond INP-HB -->
     <header class="hero" style="background-image: url('assets/images/inphb_bg.jpg');">
         <nav class="nav-barre">
             <div class="logo">
@@ -63,7 +62,6 @@
         </section>
     </header>
 
-    <!-- Contenu Principal : Architecture Hub Moderne -->
     <main class="container" id="catalogue">
 
         <div class="library-hero-sub">
@@ -72,7 +70,6 @@
                 classés par année et matière.</p>
         </div>
 
-        <!-- Sélecteur Année TSA 1 / TSA 2 / TSA 3 -->
         <div class="level-tabs-container">
             <button class="level-tab-btn active" data-level="TSA 1">
                 <i class="fa-solid fa-seedling"></i> 1ère Année (TSA 1)
@@ -85,7 +82,6 @@
             </button>
         </div>
 
-        <!-- Panneau de Contrôle : Recherche et Filtres par Domaine -->
         <div class="library-controls">
             <div class="search-box-wrapper">
                 <i class="fa-solid fa-magnifying-glass"></i>
@@ -103,14 +99,11 @@
             </div>
         </div>
 
-        <!-- Grille dynamique des cartes matières -->
         <div class="subjects-grid" id="subjectsGrid">
-            <!-- Rendu automatique via library.js -->
         </div>
 
     </main>
 
-    <!-- Modal d'affichage et téléchargement des documents d'une matière -->
     <div class="modal-overlay" id="subjectModal">
         <div class="modal-container">
             <div class="modal-header">
@@ -123,7 +116,6 @@
                 </button>
             </div>
 
-            <!-- Filtres internes : Tous / Cours / TD / Corrigés -->
             <div class="modal-type-tabs">
                 <button class="modal-type-tab active" data-type="all">Tous les documents</button>
                 <button class="modal-type-tab" data-type="cours">📘 Supports de Cours</button>
@@ -131,28 +123,22 @@
                 <button class="modal-type-tab" data-type="corrige">📑 Corrigés & Devoirs</button>
             </div>
 
-            <!-- Barre de filtre rapide au sein de la matière -->
             <div class="modal-search-wrapper">
                 <i class="fa-solid fa-magnifying-glass"></i>
                 <input type="text" id="modalSearchInput" class="modal-search-input"
                     placeholder="Filtrer dans cette matière (ex: Chapitre 1, TD 2, Devoir 2021)...">
             </div>
 
-            <!-- Liste des fichiers -->
             <div class="modal-body">
                 <div class="files-list" id="modalFilesList">
-                    <!-- Fichiers insérés en JS -->
                 </div>
             </div>
 
-            <!-- Pagination et statistiques -->
             <div class="modal-footer" id="modalPagination">
-                <!-- Inséré en JS -->
             </div>
         </div>
     </div>
 
-    <!-- Footer -->
     <footer>
         <div class="footer-header">
             <h3>Amicale des Techniciens Supérieurs & Élèves en Agronomie</h3>
@@ -185,7 +171,6 @@
         <p class="copyright">© 2026 Amicale TSA Agronomie. Tous droits réservés.</p>
     </footer>
 
-    <!-- Scripts données & logique Bibliothèque (compatible direct file:// et serveur) -->
     <script src="assets/data/library_data.js?v=20261201"></script>
     <script src="assets/js/library.js?v=20261201"></script>
     <script type="module" src="assets/js/firebase-library.js?v=2"></script>

@@ -20,7 +20,6 @@ body {
     flex-direction: column;
 }
 
-/* Header & Navbar */
 header.hero {
     background-size: cover;
     background-position: center;
@@ -32,7 +31,6 @@ header.hero::after {
     content: "";
     position: absolute;
     top: 0; left: 0; right: 0; bottom: 0;
-    /* Opacité parfaitement équilibrée sur le background INP-HB : très net en haut, légèrement assombri en bas pour les textes */
     background: linear-gradient(180deg, rgba(15, 20, 16, 0.45) 0%, rgba(15, 20, 16, 0.55) 45%, rgba(15, 20, 16, 0.85) 100%);
     z-index: 0;
 }
@@ -105,7 +103,6 @@ header.hero > * {
     display: none;
 }
 
-/* Badge au-dessus du titre principal */
 .hero-badge {
     display: inline-flex;
     align-items: center;
@@ -219,14 +216,12 @@ header.hero > * {
     background-color: #1a4202;
 }
 
-/* Main Container (Les cours / Bibliothèque) */
 .container {
     flex: 1;
     padding: 60px 10%;
     background-color: #0f1410;
 }
 
-/* Accordions avec image de fond */
 .accordion-item {
     margin-bottom: 35px;
     background-size: cover;
@@ -287,7 +282,6 @@ header.hero > * {
     padding: 0 50px 45px 50px;
 }
 
-/* Menu horizontal à l'intérieur */
 .subjects-row {
     display: flex;
     flex-wrap: wrap;
@@ -383,7 +377,6 @@ header.hero > * {
     transform: translateX(3px);
 }
 
-/* Footer inspiré Bolikro */
 footer {
     background-color: #0b0f0c;
     color: #e5e7eb;
@@ -457,7 +450,6 @@ footer {
     color: #6b7280;
 }
 
-/* Responsive */
 @media (max-width: 768px) {
   .menu-icon {
     display: block;
@@ -516,7 +508,6 @@ footer {
   }
 }
 
-/* Responsive adjustments */
 @media (max-width: 768px) {
   .nav-barre { padding: 12px 20px; }
   .banner-text { padding: 60px 5%; }
